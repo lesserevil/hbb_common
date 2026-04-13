@@ -137,6 +137,7 @@ message PeerInfo {
   // NOTE: Only support one-level dictionaries (for peer to update), and the key is of type string.
   string platform_additions = 12;
   WindowsSessions windows_sessions = 13;
+  bool ctap_passthrough_supported = 14;
 }
 
 message WindowsSession {  
@@ -635,6 +636,7 @@ message PermissionInfo {
     Restart = 5;
     Recording = 6;
     BlockInput = 7;
+    Ctap = 8;
   }
 
   Permission permission = 1;
@@ -858,7 +860,19 @@ message Misc {
     DisplayResolution change_display_resolution = 36;
     MessageQuery message_query = 37;
     int32 follow_current_display = 38;
+    CtapControl ctap_control = 39;
   }
+}
+
+message CtapFrame {
+  uint32 command = 1;
+  bytes  payload = 2;
+  bool   is_response = 3;
+  uint32 error_code = 4;
+}
+
+message CtapControl {
+  bool enabled = 1;
 }
 
 message VoiceCallRequest {
@@ -979,5 +993,6 @@ message Message {
     ScreenshotResponse screenshot_response= 30;
     TerminalAction terminal_action = 31;
     TerminalResponse terminal_response = 32;
+    CtapFrame ctap_frame = 33;
   }
 }
